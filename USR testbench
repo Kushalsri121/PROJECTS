@@ -1,0 +1,28 @@
+module tb;
+  reg clk, reset;
+  reg[1:0]ctrl;
+  reg[7:0]d;
+  wire[7:0]q;
+  univ_shift_reg DUT(clk,reset,ctrl,d,q);
+  always #5 clk=~clk;
+  initial
+    begin
+  $dumpfile("univ_shift_reg.vcd");
+  $dumpvars(0,tb);
+  $monitor($time,"clk=%b,reset=%b,ctrl=%b,d=%d,q=%d",clk,reset,ctrl,d,q);
+    end
+  initial
+    begin
+      clk=0; reset=0;
+      #10
+      d=8'b11010011;
+      ctrl=2'b11;
+      #10
+      ctrl=2'b01;
+      #10
+      ctrl=2'b11;
+      #100$finish;
+    end
+endmodule
+  
+  
